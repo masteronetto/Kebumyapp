@@ -11,7 +11,7 @@ import com.google.gson.reflect.TypeToken
 /**
  * Manager para SharedPreferences
  * Equivalente al localStorage del proyecto web
- * Maneja autenticación, sesión y carrito
+ * Maneja autenticación, sesión y carrito ashddasd
  */
 class PreferencesManager(context: Context) {
     
