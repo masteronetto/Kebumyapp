@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <!-- Product Categories -->
+    <string-array name="product_categories">
+        <item>Para ti</item>
+        <item>Para marcas</item>
+        <item>Ropa</item>
+        <item>Accesorios</item>
+        <item>Fiestas</item>
+        <item>Fotografia</item>
+    </string-array>
+    
+    <!-- User Roles -->
+    <string-array name="user_roles">
+        <item>usuario</item>
+        <item>administrador</item>
+    </string-array>
+    
+    <!-- Order Status -->
+    <string-array name="order_status">
+        <item>Pendiente</item>
+        <item>En proceso</item>
+        <item>Entregado</item>
+        <item>Rechazado</item>
+    </string-array>
+    
+</resources>

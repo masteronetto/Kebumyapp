@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors - Basados en la paleta rosada/morada de Kebumy -->
+    <color name="primary">#B565A7</color>          <!-- Morado/Rosa principal de Kebumy -->
+    <color name="primary_dark">#8E4585</color>      <!-- Versión más oscura -->
+    <color name="primary_light">#D4A5C9</color>     <!-- Versión más clara -->
+    
+    <!-- Secondary Colors - Tonos complementarios -->
+    <color name="secondary">#E8B4CB</color>         <!-- Rosa suave del fondo -->
+    <color name="secondary_dark">#D695B8</color>    <!-- Rosa medio -->
+    <color name="secondary_light">#F5D3E4</color>   <!-- Rosa muy claro -->
+    
+    <!-- Tertiary Colors -->
+    <color name="tertiary">#9B4D96</color>          <!-- Morado intenso -->
+    <color name="tertiary_dark">#7A3D7A</color>     <!-- Morado oscuro -->
+    <color name="tertiary_light">#C97BC4</color>    <!-- Morado claro -->
+    
+    <!-- Accent Colors -->
+    <color name="accent">#F8BBD9</color>            <!-- Rosa accent suave -->
+    <color name="accent_light">#FDD2E8</color>      <!-- Rosa accent muy claro -->
+    
+    <!-- Background Colors - Tonos beige/rosa del sitio web -->
+    <color name="background">#F0E6E0</color>        <!-- Fondo beige-rosa del sitio -->
+    <color name="surface">#FFFFFF</color>           <!-- Superficie blanca -->
+    <color name="surface_light">#F8F4F2</color>     <!-- Superficie ligeramente tintada -->
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#4A2C2A</color>      <!-- Texto principal marrón oscuro -->
+    <color name="text_secondary">#8B6B47</color>    <!-- Texto secundario marrón medio -->
+    <color name="text_hint">#B59A7A</color>         <!-- Texto hint marrón claro -->
+    <color name="text_white">#FFFFFF</color>        <!-- Texto blanco -->
+    
+    <!-- Status Colors -->
+    <color name="success">#81C784</color>           <!-- Verde suave -->
+    <color name="warning">#FFB74D</color>           <!-- Naranja suave -->
+    <color name="error">#E57373</color>             <!-- Rojo suave -->
+    <color name="info">#64B5F6</color>              <!-- Azul suave -->
+    
+    <!-- Order Status Colors -->
+    <color name="status_pending">#FFB74D</color>    <!-- Naranja para pendiente -->
+    <color name="status_processing">#64B5F6</color> <!-- Azul para procesando -->
+    <color name="status_shipped">#B565A7</color>    <!-- Morado Kebumy para enviado -->
+    <color name="status_delivered">#81C784</color>  <!-- Verde para entregado -->
+    <color name="status_rejected">#E57373</color>   <!-- Rojo para rechazado -->
+    
+    <!-- Component Colors -->
+    <color name="divider">#E8D5D0</color>           <!-- Divisor en tono beige -->
+    <color name="outline">#D4C4BF</color>           <!-- Outline en tono beige -->
+    <color name="card_background">#FFFFFF</color>    <!-- Fondo de tarjetas blanco -->
+    <color name="button_disabled">#E8D5D0</color>   <!-- Botón deshabilitado -->
+    <color name="overlay">#80000000</color>         <!-- Overlay semi-transparente -->
+    
+    <!-- Cart Colors -->
+    <color name="cart_badge">#E57373</color>        <!-- Badge del carrito -->
+    <color name="price_color">#B565A7</color>       <!-- Color de precio en morado Kebumy -->
+    
+    <!-- Admin Colors - Mantener diferenciados -->
+    <color name="admin_primary">#B565A7</color>     <!-- Admin usa el mismo morado Kebumy -->
+    <color name="admin_accent">#F8BBD9</color>      <!-- Admin accent en rosa -->
+    
+    <!-- Black & White -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    
+    <!-- Light variants for backgrounds -->
+    <color name="success_light">#E8F5E8</color>
+    <color name="warning_light">#FFF3E0</color>
+    <color name="error_light">#FFEBEE</color>
+    <color name="info_light">#E3F2FD</color>
+    
+    <!-- Missing colors for client components -->
+    <color name="light_gray">#F5F5F5</color>
+    <color name="purple_500">#9C27B0</color>
+    <color name="primary_text">@color/text_primary</color>
+    <color name="secondary_text">@color/text_secondary</color>
+    <color name="primary_color">@color/primary</color>
+    
+    <!-- Additional colors for payment system -->
+    <color name="background_light">#FAFAFA</color>
+    <color name="info_background">#E8F4F8</color>
+    
+    <!-- Gray scale -->
+    <color name="gray_100">#F5F5F5</color>
+    <color name="gray_200">#EEEEEE</color>
+    <color name="gray_300">#E0E0E0</color>
+    <color name="gray_400">#BDBDBD</color>
+    <color name="gray_500">#9E9E9E</color>
+
+</resources>

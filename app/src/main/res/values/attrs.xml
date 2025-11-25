@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atributos para ImageSelectorComponent -->
+    <declare-styleable name="ImageSelectorComponent">
+        <attr name="selectorTitle" format="string" />
+        <attr name="showUrlOption" format="boolean" />
+        <attr name="showCameraOption" format="boolean" />
+        <attr name="showGalleryOption" format="boolean" />
+        <attr name="imageSize" format="dimension" />
+    </declare-styleable>
+    
+    <!-- Atributos para ImageCarouselComponent -->
+    <declare-styleable name="ImageCarouselComponent">
+        <attr name="showNavigationButtons" format="boolean" />
+        <attr name="showIndicators" format="boolean" />
+    </declare-styleable>
+</resources>

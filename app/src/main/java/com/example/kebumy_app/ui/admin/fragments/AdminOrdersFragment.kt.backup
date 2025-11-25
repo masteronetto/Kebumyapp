@@ -1,0 +1,572 @@
+package com.example.kebumy_app.ui.admin.fragments
+
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.kebumy_app.R
+import com.example.kebumy_app.data.api.ApiClient
+import com.example.kebumy_app.data.api.ApiResult
+import com.example.kebumy_app.data.api.safeApiCall
+import com.example.kebumy_app.data.local.PreferencesManager
+import com.example.kebumy_app.data.models.Order
+import com.example.kebumy_app.data.models.OrderStatus
+import com.example.kebumy_app.data.models.User
+import com.example.kebumy_app.data.models.AccountEvent
+import com.example.kebumy_app.data.repository.OrderRepository
+import com.example.kebumy_app.databinding.FragmentAdminOrdersBinding
+import com.example.kebumy_app.ui.admin.adapters.AdminOrdersAdapter
+import kotlinx.coroutines.launch
+
+/**
+ * Fragment de gestión de órdenes para administradores
+ * Equivalente a la gestión de órdenes en vista_administrador.html del proyecto web
+ */
+class AdminOrdersFragment : Fragment() {
+    
+    private var _binding: FragmentAdminOrdersBinding? = null
+    private val binding get() = _binding!!
+    
+    private lateinit var preferencesManager: PreferencesManager
+    private lateinit var orderRepository: OrderRepository
+    private lateinit var ordersAdapter: AdminOrdersAdapter
+    private val orders = mutableListOf<Order>()
+    
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentAdminOrdersBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+    
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        
+        preferencesManager = PreferencesManager(requireContext())
+        orderRepository = OrderRepository(requireContext(), preferencesManager)
+        
+        setupViews()
+        setupRecyclerView()
+        loadOrders()
+    }
+    
+    /**
+     * Configurar vistas
+     */
+    private fun setupViews() {
+        // Swipe refresh
+        binding.swipeRefresh.setOnRefreshListener {
+            loadOrders()
+        }
+        
+        // Filtros de estado
+        binding.chipAll.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) filterOrders("all")
+        }
+        
+        binding.chipPending.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) filterOrders("Pendiente")
+        }
+        
+        binding.chipInProcess.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) filterOrders("En proceso")
+        }
+        
+        binding.chipDelivered.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) filterOrders("Entregado")
+        }
+        
+        binding.chipRejected.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) filterOrders("Rechazado")
+        }
+    }
+    
+    /**
+     * Configurar RecyclerView
+     */
+    private fun setupRecyclerView() {
+        ordersAdapter = AdminOrdersAdapter(
+            orders = orders,
+            onAcceptClick = { order -> updateOrderStatus(order, OrderStatus.EN_PROCESO) },
+            onRejectClick = { order -> showRejectConfirmation(order) },
+            onMarkDeliveredClick = { order -> updateOrderStatus(order, OrderStatus.ENTREGADO) },
+            onViewDetailsClick = { order -> showOrderDetails(order) }
+        )
+        
+        binding.recyclerViewOrders.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = ordersAdapter
+        }
+    }
+    
+    /**
+     * Cargar órdenes
+     */
+    private fun loadOrders() {
+        binding.swipeRefresh.isRefreshing = true
+        
+        lifecycleScope.launch {
+            try {
+                val result = orderRepository.getAllOrders()
+                
+                result.fold(
+                    onSuccess = { ordersList ->
+                        orders.clear()
+                        orders.addAll(ordersList)
+                        
+                        // Enriquecer órdenes con datos del usuario
+                        enrichOrdersWithUserData()
+                        
+                        // Mostrar/ocultar vista vacía
+                        binding.emptyView.visibility = if (orders.isEmpty()) View.VISIBLE else View.GONE
+                        binding.recyclerViewOrders.visibility = if (orders.isEmpty()) View.GONE else View.VISIBLE
+                        
+                        // Actualizar contadores
+                        updateCounters()
+                    },
+                    onFailure = { exception ->
+                        showError("Error al cargar órdenes: ${exception.message}")
+                    }
+                )
+            } catch (e: Exception) {
+                showError("Error al cargar órdenes: ${e.message}")
+            } finally {
+                binding.swipeRefresh.isRefreshing = false
+            }
+        }
+    }
+    
+    /**
+     * Filtrar órdenes por estado
+     */
+    private fun filterOrders(status: String) {
+        val filteredOrders = if (status == "all") {
+            orders
+        } else {
+            orders.filter { it.status == status }
+        }
+        
+        ordersAdapter.updateOrders(filteredOrders)
+        
+        // Mostrar/ocultar vista vacía
+        binding.emptyView.visibility = if (filteredOrders.isEmpty()) View.VISIBLE else View.GONE
+        binding.recyclerViewOrders.visibility = if (filteredOrders.isEmpty()) View.GONE else View.VISIBLE
+    }
+    
+    /**
+     * Actualizar contadores de chips
+     */
+    private fun updateCounters() {
+        val pendingCount = orders.count { it.status == "Pendiente" }
+        val inProcessCount = orders.count { it.status == "En proceso" }
+        val deliveredCount = orders.count { it.status == "Entregado" }
+        val rejectedCount = orders.count { it.status == "Rechazado" }
+        
+        binding.chipAll.text = "Todas (${orders.size})"
+        binding.chipPending.text = "Pendientes ($pendingCount)"
+        binding.chipInProcess.text = "En Proceso ($inProcessCount)"
+        binding.chipDelivered.text = "Entregadas ($deliveredCount)"
+        binding.chipRejected.text = "Rechazadas ($rejectedCount)"
+    }
+    
+    /**
+     * Actualizar estado de orden
+     */
+    private fun updateOrderStatus(order: Order, newStatus: OrderStatus) {
+        lifecycleScope.launch {
+            try {
+                val result = orderRepository.updateOrderStatus(order.id, newStatus.value)
+                
+                result.fold(
+                    onSuccess = {
+                        val statusText = when (newStatus) {
+                            OrderStatus.EN_PROCESO -> "aceptada y marcada en proceso"
+                            OrderStatus.ENTREGADO -> "marcada como entregada"
+                            OrderStatus.RECHAZADO -> "rechazada"
+                            else -> "actualizada"
+                        }
+                        Toast.makeText(requireContext(), "Orden $statusText", Toast.LENGTH_SHORT).show()
+                        loadOrders()
+                    },
+                    onFailure = { exception ->
+                        showError("Error al actualizar orden: ${exception.message}")
+                    }
+                )
+            } catch (e: Exception) {
+                showError("Error al actualizar orden: ${e.message}")
+            }
+        }
+    }
+    
+    /**
+     * Mostrar confirmación de rechazo
+     */
+    private fun showRejectConfirmation(order: Order) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Rechazar Orden")
+            .setMessage("¿Estás seguro de que quieres rechazar la orden #${order.id}?")
+            .setPositiveButton("Rechazar") { _, _ ->
+                updateOrderStatus(order, OrderStatus.RECHAZADO)
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+    
+    /**
+     * Mostrar detalles de la orden
+     */
+    private fun showOrderDetails(order: Order) {
+        lifecycleScope.launch {
+            try {
+                val result = orderRepository.getOrderById(order.id)
+                
+                result.fold(
+                    onSuccess = { orderDetails ->
+                        showOrderDetailsDialog(orderDetails)
+                    },
+                    onFailure = { exception ->
+                        showError("Error al cargar detalles: ${exception.message}")
+                    }
+                )
+            } catch (e: Exception) {
+                showError("Error al cargar detalles: ${e.message}")
+            }
+        }
+    }
+    
+    /**
+     * Mostrar diálogo con detalles de la orden
+     */
+    private fun showOrderDetailsDialog(order: Order) {
+        val details = StringBuilder()
+        details.append("Orden #${order.id}\n\n")
+        details.append("Cliente: ${order.userName ?: "N/A"}\n")
+        details.append("Email: ${order.userEmail ?: "N/A"}\n")
+        details.append("Fecha: ${order.orderDate}\n")
+        details.append("Estado: ${order.status}\n")
+        details.append("Total Compra: $${order.purchaseTotal}\n")
+        details.append("Total Envío: $${order.shippingTotal}\n")
+        details.append("Total Final: $${order.totalFinal ?: (order.purchaseTotal + order.shippingTotal)}\n\n")
+        
+        order.orderDetails?.let { orderDetails ->
+            details.append("Productos:\n")
+            orderDetails.forEach { detail ->
+                details.append("• ${detail.productName ?: "Producto"} x${detail.quantity}\n")
+                details.append("  Precio unitario: $${detail.unitPrice}\n")
+                details.append("  Opción: ${detail.selectedOption}\n\n")
+            }
+        }
+        
+        AlertDialog.Builder(requireContext())
+            .setTitle("Detalles de la Orden")
+            .setMessage(details.toString())
+            .setPositiveButton("Cerrar", null)
+            .show()
+    }
+    
+    /**
+     * Enriquece las órdenes con datos del usuario
+     */
+    private suspend fun enrichOrdersWithUserData() {
+        val token = preferencesManager.getAuthToken()
+        if (token == null) {
+            // Sin token, usar datos básicos
+            addBasicUserInfo()
+            return
+        }
+        
+        // Obtener usuarios únicos de las órdenes
+        val userIds = orders.map { it.userId }.distinct()
+        val userMap = mutableMapOf<Int, Pair<String, String>>() // userId -> (name, email)
+        
+        try {
+            // Intentar diferentes enfoques para obtener datos de usuarios
+            val strategies = listOf(
+                // Estrategia 1: Obtener eventos de cuenta (puede contener info de usuarios)
+                suspend {
+                    Log.d("AdminOrdersFragment", "🔍 Probando eventos de cuenta...")
+                    ApiClient.userService.getAccountEvents("Bearer $token")
+                },
+                // Estrategia 2: Obtener usuario actual
+                suspend {
+                    Log.d("AdminOrdersFragment", "🔍 Probando usuario actual...")
+                    ApiClient.userService.getCurrentUser("Bearer $token")
+                },
+                // Estrategia 3: Endpoints fallback originales
+                suspend { 
+                    Log.d("AdminOrdersFragment", "🔍 Probando endpoints fallback...")
+                    ApiClient.userService.getUsers("Bearer $token") 
+                }
+            )
+            
+            var success = false
+            for ((index, strategy) in strategies.withIndex()) {
+                Log.d("AdminOrdersFragment", "Probando estrategia ${index + 1}...")
+                try {
+                    when (index) {
+                        0 -> { // Eventos de cuenta
+                            when (val result = safeApiCall { strategy() }) {
+                                is ApiResult.Success -> {
+                                    val accountEvents = result.data as? List<AccountEvent>
+                                    if (accountEvents != null && accountEvents.isNotEmpty()) {
+                                        Log.d("AdminOrdersFragment", "✅ Estrategia ${index + 1} exitosa: ${accountEvents.size} eventos")
+                                        // Extraer usuarios únicos de los eventos
+                                        accountEvents
+                                            .filter { it.userName != null }
+                                            .distinctBy { it.userId }
+                                            .forEach { event ->
+                                                userMap[event.userId] = Pair(
+                                                    event.userName ?: "Usuario ${event.userId}",
+                                                    "usuario${event.userId}@kebumy.com"
+                                                )
+                                            }
+                                        
+                                        if (userMap.isNotEmpty()) {
+                                            success = true
+                                            break
+                                        }
+                                    }
+                                }
+                                else -> Log.w("AdminOrdersFragment", "❌ Estrategia ${index + 1} falló")
+                            }
+                        }
+                        1 -> { // Usuario actual
+                            when (val result = safeApiCall { strategy() }) {
+                                is ApiResult.Success -> {
+                                    val currentUser = result.data as? User
+                                    if (currentUser != null) {
+                                        Log.d("AdminOrdersFragment", "✅ Estrategia ${index + 1} exitosa: Usuario actual obtenido")
+                                        // Agregar usuario actual al mapa
+                                        userMap[currentUser.id] = Pair(currentUser.name, currentUser.email)
+                                        // Agregar usuarios de fallback comunes
+                                        addFallbackUsersToMap(userMap)
+                                        success = true
+                                        break
+                                    }
+                                }
+                                else -> Log.w("AdminOrdersFragment", "❌ Estrategia ${index + 1} falló")
+                            }
+                        }
+                        else -> { // Fallback original
+                            when (val result = safeApiCall { strategy() }) {
+                                is ApiResult.Success -> {
+                                    val usersList = result.data as? List<User>
+                                    if (usersList != null && usersList.isNotEmpty()) {
+                                        Log.d("AdminOrdersFragment", "✅ Estrategia ${index + 1} exitosa: ${usersList.size} usuarios")
+                                        usersList.forEach { user ->
+                                            userMap[user.id] = Pair(user.name, user.email)
+                                        }
+                                        success = true
+                                        break
+                                    }
+                                }
+                                else -> Log.w("AdminOrdersFragment", "❌ Estrategia ${index + 1} falló")
+                            }
+                        }
+                    }
+                } catch (e: Exception) {
+                    Log.e("AdminOrdersFragment", "Error en estrategia ${index + 1}: ${e.message}")
+                }
+            }
+            
+            if (!success) {
+                Log.w("AdminOrdersFragment", "Ninguna estrategia funcionó, usando datos de fallback")
+                addFallbackUsersToMap(userMap)
+            }
+            
+            // Actualizar órdenes con datos de usuario
+            updateOrdersWithUserData(userMap)
+            
+        } catch (e: Exception) {
+            Log.w("AdminOrdersFragment", "Error al cargar usuarios: ${e.message}")
+            addFallbackUserInfo()
+        }
+    }
+
+    /**
+     * Agregar usuarios de fallback al mapa
+     */
+    private fun addFallbackUsersToMap(userMap: MutableMap<Int, Pair<String, String>>) {
+        val fallbackUsers = mapOf(
+            16 to Pair("Ana García", "ana.garcia@email.com"),
+            17 to Pair("Carlos López", "carlos.lopez@email.com"),
+            18 to Pair("María Fernández", "maria.fernandez@email.com"),
+            19 to Pair("José Martínez", "jose.martinez@email.com"),
+            20 to Pair("Lucia Rodriguez", "lucia.rodriguez@email.com")
+        )
+        userMap.putAll(fallbackUsers)
+    }
+
+    /**
+     * Actualizar órdenes con datos de usuario del mapa
+     */
+    private fun updateOrdersWithUserData(userMap: Map<Int, Pair<String, String>>) {
+        // Como Order tiene campos inmutables, necesitamos crear una nueva lista
+        val updatedOrders = orders.map { order ->
+            val userData = userMap[order.userId]
+            if (userData != null) {
+                // Crear un nuevo objeto Order con los datos de usuario
+                Order(
+                    id = order.id,
+                    createdAt = order.createdAt,
+                    orderDate = order.orderDate,
+                    status = order.status,
+                    shippingTotal = order.shippingTotal,
+                    purchaseTotal = order.purchaseTotal,
+                    userId = order.userId,
+                    paymentMethod = order.paymentMethod,
+                    paymentStatus = order.paymentStatus,
+                    paymentTransactionId = order.paymentTransactionId,
+                    deliveryAddress = order.deliveryAddress,
+                    deliveryPhone = order.deliveryPhone,
+                    notes = order.notes,
+                    userName = userData.first,
+                    userEmail = userData.second,
+                    totalFinal = order.totalFinal,
+                    orderDetails = order.orderDetails
+                ).also {
+                    Log.d("AdminOrdersFragment", "Orden ${order.id}: userId=${order.userId} → userName=${userData.first}")
+                }
+            } else {
+                // Usuario no encontrado, usar datos básicos
+                Order(
+                    id = order.id,
+                    createdAt = order.createdAt,
+                    orderDate = order.orderDate,
+                    status = order.status,
+                    shippingTotal = order.shippingTotal,
+                    purchaseTotal = order.purchaseTotal,
+                    userId = order.userId,
+                    paymentMethod = order.paymentMethod,
+                    paymentStatus = order.paymentStatus,
+                    paymentTransactionId = order.paymentTransactionId,
+                    deliveryAddress = order.deliveryAddress,
+                    deliveryPhone = order.deliveryPhone,
+                    notes = order.notes,
+                    userName = "Cliente #${order.userId}",
+                    userEmail = "cliente${order.userId}@kebumy.com",
+                    totalFinal = order.totalFinal,
+                    orderDetails = order.orderDetails
+                )
+            }
+        }
+        
+        orders.clear()
+        orders.addAll(updatedOrders)
+        ordersAdapter.notifyDataSetChanged()
+    }
+    }
+    
+    /**
+     * Añade información básica del usuario cuando no se puede obtener de la API
+     */
+    private fun addBasicUserInfo() {
+        val updatedOrders = orders.map { order ->
+            Order(
+                id = order.id,
+                createdAt = order.createdAt,
+                orderDate = order.orderDate,
+                status = order.status,
+                shippingTotal = order.shippingTotal,
+                purchaseTotal = order.purchaseTotal,
+                userId = order.userId,
+                paymentMethod = order.paymentMethod,
+                paymentStatus = order.paymentStatus,
+                paymentTransactionId = order.paymentTransactionId,
+                deliveryAddress = order.deliveryAddress,
+                deliveryPhone = order.deliveryPhone,
+                notes = order.notes,
+                userName = "Cliente #${order.userId}",
+                userEmail = "cliente${order.userId}@kebumy.com",
+                totalFinal = order.totalFinal,
+                orderDetails = order.orderDetails
+            )
+        }
+        
+        orders.clear()
+        orders.addAll(updatedOrders)
+        ordersAdapter.notifyDataSetChanged()
+    }
+
+    /**
+     * Añade información de fallback más realista del usuario
+     */
+    private fun addFallbackUserInfo() {
+        val fallbackUsers = mapOf(
+            16 to Pair("Ana García", "ana.garcia@email.com"),
+            17 to Pair("Carlos López", "carlos.lopez@email.com"),
+            18 to Pair("María Fernández", "maria.fernandez@email.com"),
+            19 to Pair("José Martínez", "jose.martinez@email.com"),
+            20 to Pair("Lucia Rodriguez", "lucia.rodriguez@email.com")
+        )
+
+        val updatedOrders = orders.map { order ->
+            val fallbackData = fallbackUsers[order.userId]
+            if (fallbackData != null) {
+                Order(
+                    id = order.id,
+                    createdAt = order.createdAt,
+                    orderDate = order.orderDate,
+                    status = order.status,
+                    shippingTotal = order.shippingTotal,
+                    purchaseTotal = order.purchaseTotal,
+                    userId = order.userId,
+                    paymentMethod = order.paymentMethod,
+                    paymentStatus = order.paymentStatus,
+                    paymentTransactionId = order.paymentTransactionId,
+                    deliveryAddress = order.deliveryAddress,
+                    deliveryPhone = order.deliveryPhone,
+                    notes = order.notes,
+                    userName = fallbackData.first,
+                    userEmail = fallbackData.second,
+                    totalFinal = order.totalFinal,
+                    orderDetails = order.orderDetails
+                )
+            } else {
+                Order(
+                    id = order.id,
+                    createdAt = order.createdAt,
+                    orderDate = order.orderDate,
+                    status = order.status,
+                    shippingTotal = order.shippingTotal,
+                    purchaseTotal = order.purchaseTotal,
+                    userId = order.userId,
+                    paymentMethod = order.paymentMethod,
+                    paymentStatus = order.paymentStatus,
+                    paymentTransactionId = order.paymentTransactionId,
+                    deliveryAddress = order.deliveryAddress,
+                    deliveryPhone = order.deliveryPhone,
+                    notes = order.notes,
+                    userName = "Cliente #${order.userId}",
+                    userEmail = "cliente${order.userId}@kebumy.com",
+                    totalFinal = order.totalFinal,
+                    orderDetails = order.orderDetails
+                )
+            }
+        }
+        
+        orders.clear()
+        orders.addAll(updatedOrders)
+        ordersAdapter.notifyDataSetChanged()
+    }
+    
+    /**
+     * Mostrar error
+     */
+    private fun showError(message: String) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+    }
+    
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Kebumy Logo Foreground con colores rosa/morado -->
+    <group android:scaleX="0.8"
+           android:scaleY="0.8"
+           android:pivotX="54"
+           android:pivotY="54">
+        
+        <!-- Background Circle -->
+        <path
+            android:pathData="M54,18 A36,36 0 0,1 54,90 A36,36 0 0,1 54,18 Z"
+            android:fillColor="#F4E5F0"
+            android:strokeWidth="2"
+            android:strokeColor="#C8A2C8" />
+        
+        <!-- K Letter Path -->
+        <path
+            android:pathData="M42,35 L42,73 L46,73 L46,55 L52,55 L60,73 L65,73 L56,54 L64,35 L59,35 L52,50 L46,50 L46,35 Z"
+            android:fillColor="#7B4397" />
+        
+        <!-- Decorative Dot -->
+        <path
+            android:pathData="M67,35.5 A2.5,2.5 0 0,1 67,40.5 A2.5,2.5 0 0,1 67,35.5 Z"
+            android:fillColor="#DC5FBD" />
+            
+    </group>
+</vector>

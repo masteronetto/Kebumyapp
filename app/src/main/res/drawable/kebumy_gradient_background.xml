@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo degradado de Kebumy que imita el sitio web -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:type="linear"
+        android:angle="135"
+        android:startColor="@color/secondary_light"
+        android:centerColor="@color/background"
+        android:endColor="@color/primary_light" />
+</shape>

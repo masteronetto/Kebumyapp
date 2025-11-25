@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atributos para SmartProductImageView -->
+    <declare-styleable name="SmartProductImageView">
+        <!-- Mostrar indicador de progreso durante la carga -->
+        <attr name="showProgress" format="boolean" />
+        
+        <!-- Nombre del producto para carga automática de imagen desde assets -->
+        <attr name="productName" format="string" />
+        
+        <!-- Path por defecto de imagen -->
+        <attr name="defaultImagePath" format="string" />
+        
+        <!-- Tipo de escala para la imagen -->
+        <attr name="imageScaleType" format="enum">
+            <enum name="center" value="0" />
+            <enum name="centerCrop" value="1" />
+            <enum name="centerInside" value="2" />
+            <enum name="fitCenter" value="3" />
+            <enum name="fitXY" value="4" />
+        </attr>
+        
+        <!-- Mostrar indicador de error -->
+        <attr name="showErrorIcon" format="boolean" />
+        
+        <!-- Placeholder personalizado -->
+        <attr name="customPlaceholder" format="reference" />
+    </declare-styleable>
+    
+    <!-- Dimensiones para componentes de imagen -->
+    <dimen name="error_icon_size">48dp</dimen>
+    <dimen name="progress_size">32dp</dimen>
+    <dimen name="image_corner_radius">8dp</dimen>
+    
+    <!-- Colores para estados de imagen -->
+    <color name="image_placeholder_bg">#F5F5F5</color>
+    <color name="image_error_bg">#FFEBEE</color>
+    <color name="image_loading_bg">#E3F2FD</color>
+</resources>

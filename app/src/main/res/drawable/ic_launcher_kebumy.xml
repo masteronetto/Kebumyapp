@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono vectorial de Kebumy para usar como launcher icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Fondo circular con colores de Kebumy -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M54,54m-54,0a54,54 0,1 1,108 0a54,54 0,1 1,-108 0" />
+    
+    <!-- Círculo interior más claro -->
+    <path
+        android:fillColor="@color/primary_light"
+        android:pathData="M54,54m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+    
+    <!-- Letra K estilizada -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M35,35 L35,73 M35,35 L50,50 M35,54 L48,73"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    
+    <!-- Decoración de estrellitas -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M68,40 L69,43 L72,43 L70,45 L71,48 L68,46 L65,48 L66,45 L64,43 L67,43 Z" />
+    
+    <path
+        android:fillColor="@color/accent_light"
+        android:pathData="M75,60 L76,63 L79,63 L77,65 L78,68 L75,66 L72,68 L73,65 L71,63 L74,63 Z" />
+    
+    <!-- Círculo decorativo pequeño -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M40,68m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+</vector>

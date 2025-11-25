@@ -1,0 +1,317 @@
+<resources>
+    <!-- Product Item i18n -->
+    <string name="stock_placeholder">Stock: 0</string>
+    <!-- Cart Item i18n -->
+    <string name="quantity_decrease">-</string>
+    <string name="quantity_increase">+</string>
+    <!-- Product Catalog Item i18n -->
+    <string name="customizable_badge">✨ Personalizable</string>
+    <string name="product_name_placeholder">Nombre del Producto</string>
+    <string name="product_description_placeholder">Descripción del producto</string>
+    <string name="product_category_placeholder">📁 Categoría</string>
+    <string name="product_price_placeholder">$15.000</string>
+    <string name="add_to_cart_emoji">🛒 Agregar al Carrito</string>
+    <!-- Main Activity i18n -->
+    <string name="main_subtitle">¡Juntos le daremos identidad a tu producto!</string>
+    <!-- Client Activity Toolbar i18n -->
+    <string name="client_toolbar_title">🛍️ Kebumy Store</string>
+    <!-- Add/Edit Product Dialog i18n -->
+    <string name="main_image">Imagen Principal</string>
+    <string name="remove_image_short">X</string>
+    <string name="image_url_full">URL de Imagen</string>
+    <string name="additional_images">Imágenes Adicionales</string>
+    <string name="gallery_multiple">Galería Múltiple</string>
+    <string name="add_url">Agregar URL</string>
+    <string name="additional_images_label">Imágenes adicionales:</string>
+    <!-- Image Selector Component i18n -->
+    <string name="product_image">Imagen del producto</string>
+    <string name="no_image">Sin imagen</string>
+    <string name="image_url">URL</string>
+    <string name="gallery">Galería</string>
+    <string name="camera">Cámara</string>
+    <!-- Catalog Fragment i18n -->
+    <string name="catalog_empty_subtitle">Intenta con otra búsqueda o categoría</string>
+    <!-- Cart Fragment i18n -->
+    <string name="cart_items_label">Items:</string>
+    <!-- Payment Activity i18n -->
+    <string name="payment_summary">Resumen del Pedido</string>
+    <string name="subtotal_label">Subtotal:</string>
+    <string name="shipping_label">Envío:</string>
+    <string name="total_label">Total:</string>
+    <string name="delivery_address_hint">Dirección de entrega</string>
+    <string name="delivery_phone_hint">Teléfono de contacto</string>
+    <string name="delivery_notes_hint">Notas adicionales (opcional)</string>
+    <string name="payment_method">Método de Pago</string>
+    <string name="payment_paypal">PayPal</string>
+    <string name="payment_paypal_desc">Pago seguro internacional</string>
+    <string name="payment_webpay">WebPay</string>
+    <string name="payment_webpay_desc">Transbank - Tarjetas chilenas</string>
+    <string name="payment_card">Tarjeta de Crédito/Débito</string>
+    <string name="payment_card_desc">Visa, Mastercard, American Express</string>
+    <string name="payment_bank_transfer">Transferencia Bancaria</string>
+    <string name="payment_bank_transfer_desc">Pago manual por transferencia</string>
+    <string name="payment_select_method">Selecciona un método de pago para continuar</string>
+    <string name="payment_card_data">Datos de la Tarjeta</string>
+    <string name="payment_card_number">Número de tarjeta</string>
+    <string name="payment_card_expiry">MM/AA</string>
+    <string name="payment_card_cvv">CVV</string>
+    <string name="payment_card_holder">Nombre del titular</string>
+    <string name="payment_ready">Listo para procesar el pago</string>
+    <string name="process_payment">Procesar Pago</string>
+    <!-- Client Profile Fragment i18n -->
+    <string name="profile_username_placeholder">Usuario</string>
+    <string name="profile_email_placeholder">usuario@email.com</string>
+    <string name="profile_orders_label">Pedidos realizados</string>
+    <string name="profile_addresses">Mis direcciones</string>
+    <string name="profile_payment_methods">Métodos de pago</string>
+    <string name="profile_notifications">Notificaciones</string>
+    <!-- Client Orders Fragment i18n -->
+    <string name="client_orders_title">📦 Mis Pedidos</string>
+    <string name="client_orders_subtitle">Revisa el estado de todos tus pedidos</string>
+    <string name="client_orders_empty_icon">📭</string>
+    <string name="client_orders_empty_title">No tienes pedidos aún</string>
+    <string name="client_orders_empty_subtitle">¡Explora nuestro catálogo y haz tu primer pedido!</string>
+    <!-- Cart Fragment i18n -->
+    <string name="clear_cart">Vaciar</string>
+    <string name="total_to_pay">Total a Pagar:</string>
+    <string name="checkout">Procesar Pedido</string>
+    <string name="cart_empty_subtitle">Explora nuestro catálogo y encuentra&#10;productos increíbles</string>
+    <string name="browse_catalog">Ver Catálogo</string>
+    <!-- Catalog Fragment i18n -->
+    <string name="catalog_banner_title">¡Descubre lo mejor!</string>
+    <string name="catalog_banner_subtitle">Envío gratis en compras sobre $50.000</string>
+    <string name="category_clothing">Ropa</string>
+    <string name="category_accesories">Accesorios</string>
+    <string name="category_parties">Fiestas</string>
+    <string name="category_photography">Fotografía</string>
+    <string name="empty_state_icon">🛍️</string>
+    <string name="try_again_later">Vuelve a intentar más tarde</string>
+    <!-- App Name -->
+    <string name="app_name">Kebumy</string>
+    
+    <!-- Login & Register -->
+    <string name="login_title">Iniciar Sesión</string>
+    <string name="register_title">Crear Cuenta</string>
+    <string name="email">Email</string>
+    <string name="password">Contraseña</string>
+    <string name="confirm_password">Confirmar Contraseña</string>
+    <string name="name">Nombre completo</string>
+    <string name="login_button">Iniciar Sesión</string>
+    <string name="register_button">Crear Cuenta</string>
+    <string name="already_have_account">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="dont_have_account">¿No tienes cuenta? Regístrate</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    
+    <!-- Navigation -->
+    <string name="catalog">Catálogo</string>
+    <string name="cart">Carrito</string>
+    <string name="profile">Perfil</string>
+    <string name="admin_panel">Panel Admin</string>
+    <string name="logout">Cerrar Sesión</string>
+    
+    <!-- Product Catalog -->
+    <string name="search_products">Buscar productos...</string>
+    <string name="category_all">Todos</string>
+    <string name="category_para_ti">Para ti</string>
+    <string name="category_para_marcas">Para marcas</string>
+    <string name="customizable">Personalizable</string>
+    <string name="add_to_cart">Agregar al Carrito</string>
+    <string name="price_format">$%,d</string>
+    <string name="stock_available">Stock: %d disponibles</string>
+    <string name="out_of_stock">Sin stock</string>
+    
+    <!-- Cart -->
+    <string name="cart_title">Mi Carrito</string>
+    <string name="cart_empty">Tu carrito está vacío</string>
+    <string name="cart_item_count">%d items</string>
+    <string name="quantity">Cantidad</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="shipping">Envío</string>
+    <string name="total">Total</string>
+    <string name="proceed_to_payment">Proceder al Pago</string>
+    <string name="remove_item">Eliminar</string>
+    
+    <!-- Payment -->
+    <string name="payment_title">Pago Simulado</string>
+    <string name="payment_success">¡Pago procesado exitosamente!</string>
+    <string name="order_created">Orden creada. Estado: Pendiente</string>
+    <string name="request_shipping">Solicitar Envío</string>
+    
+    <!-- Profile -->
+    <string name="profile_title">Mi Perfil</string>
+    <string name="edit_profile">Editar Perfil</string>
+    <string name="my_orders">Mis Órdenes</string>
+    <string name="save_changes">Guardar Cambios</string>
+    
+    <!-- Admin Dashboard -->
+    <string name="dashboard">Dashboard</string>
+    <string name="manage_products">Gestionar Productos</string>
+    <string name="manage_users">Gestionar Usuarios</string>
+    <string name="manage_orders">Gestionar Órdenes</string>
+    <string name="total_users">Total Usuarios</string>
+    <string name="total_products">Total Productos</string>
+    <string name="pending_orders">Órdenes Pendientes</string>
+    <string name="recent_orders">Órdenes Recientes</string>
+    
+    <!-- Product Management -->
+    <string name="add_product">Agregar Producto</string>
+    <string name="edit_product">Editar Producto</string>
+    <string name="product_name">Nombre del Producto</string>
+    <string name="product_description">Descripción</string>
+    <string name="product_category">Categoría</string>
+    <string name="product_price">Precio</string>
+    <string name="upload_images">Subir Imágenes</string>
+    <string name="save_product">Guardar Producto</string>
+    <string name="delete_product">Eliminar Producto</string>
+    <string name="additional_image">Imagen adicional</string>
+    <string name="remove_image">Eliminar imagen</string>
+    <string name="current_main_image">Imagen principal actual</string>
+    <string name="current_additional_images">Imágenes adicionales actuales</string>
+    
+    <!-- User Management -->
+    <string name="add_user">Agregar Usuario</string>
+    <string name="edit_user">Editar Usuario</string>
+    <string name="user_role">Rol</string>
+    <string name="role_user">Usuario</string>
+    <string name="role_admin">Administrador</string>
+    <string name="block_user">Bloquear Usuario</string>
+    <string name="unblock_user">Desbloquear Usuario</string>
+    <string name="delete_user">Eliminar Usuario</string>
+    
+    <!-- Order Management -->
+    <string name="order_id">Orden #%d</string>
+    <string name="order_date">Fecha</string>
+    <string name="order_status">Estado</string>
+    <string name="order_customer">Cliente</string>
+    <string name="order_total">Total</string>
+    <string name="status_pending">Pendiente</string>
+    <string name="status_processing">En proceso</string>
+    <string name="status_shipped">Enviado</string>
+    <string name="status_delivered">Entregado</string>
+    <string name="status_rejected">Rechazado</string>
+    <string name="accept_payment">Aceptar Pago</string>
+    <string name="reject_payment">Rechazar Pago</string>
+    <string name="mark_as_shipped">Marcar como Enviado</string>
+    
+    <!-- States -->
+    <string name="loading">Cargando...</string>
+    <string name="empty_state">No hay elementos para mostrar</string>
+    <string name="error_occurred">Ha ocurrido un error</string>
+    <string name="retry">Reintentar</string>
+    <string name="no_internet">Sin conexión a internet</string>
+    
+    <!-- Validations -->
+    <string name="field_required">Este campo es obligatorio</string>
+    <string name="invalid_email">Email inválido</string>
+    <string name="password_too_short">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="passwords_dont_match">Las contraseñas no coinciden</string>
+    <string name="invalid_quantity">Cantidad inválida</string>
+    
+    <!-- Messages -->
+    <string name="login_success">Inicio de sesión exitoso</string>
+    <string name="register_success">Registro exitoso</string>
+    <string name="logout_success">Sesión cerrada</string>
+    <string name="product_added_to_cart">Producto agregado al carrito</string>
+    <string name="product_saved">Producto guardado exitosamente</string>
+    <string name="user_saved">Usuario guardado exitosamente</string>
+    <string name="order_updated">Orden actualizada exitosamente</string>
+    
+    <!-- Confirmations -->
+    <string name="confirm_delete">¿Estás seguro de que quieres eliminar este elemento?</string>
+    <string name="confirm_logout">¿Estás seguro de que quieres cerrar sesión?</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">OK</string>
+    
+    <!-- Content Descriptions -->
+    <string name="product_image_desc">Imagen del producto</string>
+    <string name="user_avatar_desc">Avatar del usuario</string>
+    <string name="app_logo_desc">Logo de Kebumy</string>
+    <string name="menu_icon_desc">Menú</string>
+    <string name="cart_icon_desc">Carrito de compras</string>
+    <string name="search_icon_desc">Buscar</string>
+    
+    <!-- Additional Register strings -->
+    <string name="registering">Creando cuenta...</string>
+    <string name="registration_success">¡Cuenta creada exitosamente!</string>
+    
+    <!-- Additional Validation errors -->
+    <string name="error_name_required">El nombre es obligatorio</string>
+    <string name="error_name_too_short">El nombre debe tener al menos 2 caracteres</string>
+    <string name="error_confirm_password_required">Debes confirmar la contraseña</string>
+    <string name="error_passwords_not_match">Las contraseñas no coinciden</string>
+    <string name="error_email_already_exists">Este email ya está registrado</string>
+    <string name="error_registration_failed">Error al crear la cuenta</string>
+    <string name="error_email_required">El email es obligatorio</string>
+    <string name="error_invalid_email">Email inválido</string>
+    <string name="error_password_required">La contraseña es obligatoria</string>
+    <string name="error_password_too_short">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_network">Error de conexión</string>
+
+    <!-- Admin additional strings -->
+    <string name="products">Productos</string>
+    <string name="users">Usuarios</string>
+    <string name="orders">Órdenes</string>
+    <string name="total_orders">Total Órdenes</string>
+    <string name="total_revenue">Ingresos Totales</string>
+    <string name="product_stock">Stock</string>
+    <string name="customizable_product">Producto Personalizable</string>
+    <string name="select_image">Seleccionar Imagen</string>
+    <string name="product_images">Imágenes del Producto</string>
+    <string name="select_single_image">Una Imagen</string>
+    <string name="select_multiple_images">Múltiples Imágenes</string>
+    <string name="no_products_found">No se encontraron productos</string>
+    <string name="add_first_product">Agrega el primer producto para comenzar</string>
+    <string name="user_name">Nombre del Usuario</string>
+    <string name="user_email">Email del Usuario</string>
+    <string name="user_password">Contraseña</string>
+    <string name="user_avatar">Avatar del Usuario</string>
+    <string name="block">Bloquear</string>
+    <string name="unblock">Desbloquear</string>
+    <string name="search_users">Buscar usuarios...</string>
+    <string name="no_users_found">No se encontraron usuarios</string>
+    <string name="add_first_user">Agrega el primer usuario para comenzar</string>
+    <string name="password_note">Nota: Deja la contraseña vacía si no deseas cambiarla al editar</string>
+    <string name="all_orders">Todas</string>
+    <string name="in_process_orders">En Proceso</string>
+    <string name="delivered_orders">Entregadas</string>
+    <string name="rejected_orders">Rechazadas</string>
+    <string name="purchase_total">Total Compra</string>
+    <string name="shipping_total">Total Envío</string>
+    <string name="final_total">Total Final</string>
+    <string name="accept">Aceptar</string>
+    <string name="reject">Rechazar</string>
+    <string name="mark_delivered">Marcar Entregada</string>
+    <string name="view_details">Ver Detalles</string>
+    <string name="no_orders_found">No se encontraron órdenes</string>
+    <string name="orders_will_appear_here">Las órdenes aparecerán aquí</string>
+    
+    <!-- Image Carousel -->
+    <string name="previous_image">Imagen anterior</string>
+    <string name="next_image">Imagen siguiente</string>
+
+    <!-- Order Details Dialog i18n -->
+    <string name="order_customer_info">👤 Información del Cliente</string>
+    <string name="customer_name_placeholder">Cliente Test</string>
+    <string name="customer_email_placeholder">cliente@test.com</string>
+    <string name="order_info">📋 Información de la Orden</string>
+    <string name="order_date_placeholder">2025-11-12</string>
+    <string name="order_totals">💰 Totales</string>
+    <string name="shipping_placeholder">$3000</string>
+    <string name="purchase_total_placeholder">$10000</string>
+    <string name="total_placeholder">$13000</string>
+    <string name="delivery_info">🚚 Información de Entrega</string>
+    <string name="address">Dirección:</string>
+    <string name="address_placeholder">No especificada</string>
+    <string name="phone">Teléfono:</string>
+    <string name="phone_placeholder">No especificado</string>
+    <string name="notes">📝 Notas</string>
+    <string name="no_notes">Sin notas</string>
+    <!-- Strings agregados para build -->
+    <string name="close">Cerrar</string>
+    <string name="arrow_right">›</string>
+    <string name="location">Ubicación</string>
+    <string name="payment_methods">Métodos de pago</string>
+    <string name="notifications">Notificaciones</string>
+</resources>

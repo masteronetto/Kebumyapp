@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    
+    <!-- Background -->
+    <path
+        android:fillColor="@color/light_gray"
+        android:pathData="M0,0h200v200h-200z" />
+    
+    <!-- Product icon -->
+    <path
+        android:fillColor="@color/secondary_text"
+        android:pathData="M100,50m-30,0a30,30 0,1 1,60 0a30,30 0,1 1,-60 0" />
+    
+    <!-- Shopping bag icon -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M70,130h60c5,0 9,-4 9,-9v-40c0,-5 -4,-9 -9,-9h-10v-8c0,-11 -9,-20 -20,-20s-20,9 -20,20v8H70c-5,0 -9,4 -9,9v40c0,5 4,9 9,9zM85,64c0,-8 7,-15 15,-15s15,7 15,15v8H85v-8zM130,81v35H70V81h10v8c0,3 2,5 5,5s5,-2 5,-5v-8h20v8c0,3 2,5 5,5s5,-2 5,-5v-8H130z" />
+    
+    <!-- Kebumy text -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M60,165h80v6H60z" />
+    <path
+        android:fillColor="@color/secondary"
+        android:pathData="M75,175h50v4H75z" />
+        
+</vector>
